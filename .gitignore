@@ -1,0 +1,7 @@
+# Secrets and local data - never commit these
+data/
+.env
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sample Prescription – OPD</title>
+<style>
+  @page { size: A5; margin: 10mm 11mm 12mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 10pt/1.45 "Segoe UI", Arial, sans-serif; color: #1b2430; position: relative; }
+  .watermark { position: fixed; top: 45%; left: 50%; transform: translate(-50%, -50%) rotate(-30deg);
+    font-size: 46pt; font-weight: 800; color: rgba(185, 28, 28, .07); white-space: nowrap; pointer-events: none; }
+  .banner { background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; text-align: center; font-size: 7.5pt;
+    font-weight: 700; padding: 3px; border-radius: 4px; margin-bottom: 8px; letter-spacing: .04em; }
+  header { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 3px solid #1d4ed8; padding-bottom: 8px; }
+  .doc h1 { margin: 0; font-size: 15pt; color: #1d4ed8; }
+  .doc p { margin: 1px 0 0; font-size: 8.5pt; color: #5f6f84; }
+  .clinic { text-align: right; font-size: 8.5pt; color: #5f6f84; }
+  .clinic strong { display: block; font-size: 10.5pt; color: #1b2430; }
+  table.info { width: 100%; border-collapse: collapse; font-size: 9pt; margin: 8px 0; }
+  table.info td { padding: 3px 4px; border-bottom: 1px dotted #c7d0dc; }
+  table.info td.k { color: #5f6f84; width: 15%; white-space: nowrap; }
+  .row { display: flex; gap: 10px; font-size: 9pt; margin: 6px 0; }
+  .row > div { flex: 1; background: #f3f6fa; border-radius: 6px; padding: 5px 8px; }
+  .row b { color: #1d4ed8; font-size: 8pt; text-transform: uppercase; letter-spacing: .05em; display: block; }
+  .rx { font: 700 26pt Georgia, serif; color: #1d4ed8; margin: 6px 0 0; }
+  table.meds { width: 100%; border-collapse: collapse; font-size: 9.5pt; margin-top: 4px; }
+  table.meds th { background: #eef3ff; text-align: left; padding: 5px 6px; font-size: 8.5pt; color: #1e3a8a; }
+  table.meds td { padding: 6px; border-bottom: 1px solid #e3e9f0; vertical-align: top; }
+  table.meds td.n { width: 18px; color: #5f6f84; }
+  table.meds .name { font-weight: 700; }
+  table.meds .sub { color: #5f6f84; font-size: 8.5pt; }
+  table.meds .dose { font-weight: 700; white-space: nowrap; }
+  .advice { margin-top: 8px; font-size: 9pt; }
+  .advice ul { margin: 3px 0; padding-left: 18px; }
+  .sign { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 14px; font-size: 9pt; }
+  .sign .line { border-top: 1px solid #1b2430; padding-top: 3px; text-align: center; width: 190px; }
+  footer { margin-top: 10px; border-top: 1px solid #e3e9f0; padding-top: 4px; font-size: 7.5pt; color: #5f6f84; text-align: center; }
+  @media screen { body { padding: 22px 26px; } }
+</style>
+</head>
+<body>
+<div class="watermark">SAMPLE – NOT REAL</div>
+<div class="banner">SAMPLE PRESCRIPTION FOR SOFTWARE TESTING ONLY · FICTIONAL PATIENT &amp; DOCTOR · NOT VALID</div>
+
+<header>
+  <div class="doc">
+    <h1>Dr. Sample Physician</h1>
+    <p>MBBS, MD (General Medicine) · Reg. No. DEMO-00000</p>
+    <p>Consultant Physician &amp; Diabetologist</p>
+  </div>
+  <div class="clinic"><strong>Sample Health Clinic</strong>Demo Road, Sample City<br>Tel: 000-000-0000<br>Mon–Sat · 10 am – 2 pm</div>
+</header>
+
+<table class="info">
+  <tr><td class="k">Patient</td><td>Test Patient B (fictional)</td><td class="k">Date</td><td>03-Dec-2026</td></tr>
+  <tr><td class="k">Age / Sex</td><td>52 Years / Female</td><td class="k">OPD No.</td><td>SAMPLE-RX-0457</td></tr>
+</table>
+
+<div class="row">
+  <div><b>Complaints</b>Fever and sore throat for 3 days, runny nose, acidity</div>
+  <div><b>Vitals</b>Temp 100.8 °F · BP 128/82 · Pulse 92 · SpO₂ 98%</div>
+</div>
+<div class="row">
+  <div><b>Diagnosis</b>Acute pharyngitis; Type 2 diabetes mellitus (follow-up); Vitamin D deficiency</div>
+</div>
+
+<div class="rx">℞</div>
+<table class="meds">
+  <tr><th></th><th>Medicine</th><th>Dose</th><th>When</th><th>Duration</th></tr>
+  <tr><td class="n">1</td><td><span class="name">Tab. Paracetamol 650 mg</span><br><span class="sub">for fever / body pain</span></td>
+      <td class="dose">1-1-1</td><td>After food</td><td>3 days</td></tr>
+  <tr><td class="n">2</td><td><span class="name">Cap. Amoxicillin 500 mg</span><br><span class="sub">antibiotic – complete the course</span></td>
+      <td class="dose">1-1-1</td><td>After food</td><td>5 days</td></tr>
+  <tr><td class="n">3</td><td><span class="name">Tab. Cetirizine 10 mg</span></td>
+      <td class="dose">0-0-1</td><td>At bedtime</td><td>5 days</td></tr>
+  <tr><td class="n">4</td><td><span class="name">Tab. Pantoprazole 40 mg</span></td>
+      <td class="dose">1-0-0</td><td>Before breakfast</td><td>5 days</td></tr>
+  <tr><td class="n">5</td><td><span class="name">Tab. Metformin 500 mg</span><br><span class="sub">continue</span></td>
+      <td class="dose">1-0-1</td><td>After meals</td><td>30 days</td></tr>
+  <tr><td class="n">6</td><td><span class="name">Cap. Vitamin D3 60000 IU</span></td>
+      <td class="dose">Once a week</td><td>With milk</td><td>8 weeks</td></tr>
+</table>
+
+<div class="advice">
+  <b>Advice</b>
+  <ul>
+    <li>Warm saline gargles 3 times a day. Drink plenty of warm fluids.</li>
+    <li>Check fasting and post-meal blood sugar after 2 weeks. Avoid sweets and fried food.</li>
+    <li>Return earlier if fever lasts more than 3 days or if you have breathing difficulty.</li>
+  </ul>
+  <b>Review:</b> after 5 days, with blood sugar reports.
+</div>
+
+<div class="sign">
+  <div style="color:#5f6f84">Next visit: 08-Dec-2026</div>
+  <div class="line"><strong>Dr. Sample Physician</strong><br>Fictional signatory</div>
+</div>
+
+<footer>This is a computer-generated SAMPLE prescription created to test the MediSaathi application. It does not describe a real person and must not be used to obtain or take medicines.</footer>
+</body>
+</html>

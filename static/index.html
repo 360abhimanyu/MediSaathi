@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MediSaathi – Multilingual Medical Assistant</title>
+  <link rel="stylesheet" href="/static/style.css?v=3">
+</head>
+<body>
+<aside class="sidebar">
+  <div class="brand"><span class="logo">✚</span><span>MediSaathi</span></div>
+  <nav>
+    <div class="nav-label">Overview</div>
+    <a href="#dashboard" data-page="dashboard"><span class="ico">🏠</span>Dashboard</a>
+    <div class="nav-label">Tools</div>
+    <a href="#prescription" data-page="prescription"><span class="ico">📝</span>Prescription</a>
+    <a href="#report" data-page="report"><span class="ico">🧪</span>Lab Report</a>
+    <a href="#scan" data-page="scan"><span class="ico">💊</span>Medicine Scanner</a>
+    <a href="#ask" data-page="ask"><span class="ico">🎙️</span>Ask (Voice)</a>
+    <div class="nav-label">My Health</div>
+    <a href="#reminders" data-page="reminders"><span class="ico">⏰</span>Reminders</a>
+    <a href="#history" data-page="history"><span class="ico">📈</span>History</a>
+    <div class="nav-label">Setup</div>
+    <a href="#settings" data-page="settings"><span class="ico">🔑</span>Azure Settings</a>
+  </nav>
+  <div class="sidebar-foot">Not a substitute for medical advice.</div>
+</aside>
+
+<main>
+  <header class="topbar">
+    <div>
+      <h1 id="page-title">Dashboard</h1>
+      <p id="page-sub" class="subtitle"></p>
+    </div>
+    <label class="lang"><span>🌐 Language</span>
+      <select id="lang"></select>
+    </label>
+  </header>
+
+  <div class="content">
+  <!-- DASHBOARD -->
+  <section id="page-dashboard" class="page">
+    <div class="hero">
+      <div>
+        <h2>Welcome to MediSaathi</h2>
+        <p>Upload a prescription or lab report. MediSaathi explains it in your language, reads it aloud and reminds you to take your medicines.</p>
+      </div>
+      <div class="hero-actions">
+        <a class="btn light" href="#prescription">📝 Read prescription</a>
+        <a class="btn ghost" href="#report">🧪 Explain report</a>
+      </div>
+    </div>
+    <h3 class="section-title">Your summary</h3>
+    <div id="summary-grid" class="grid cols-4"></div>
+    <h3 class="section-title">Azure services status</h3>
+    <div id="status-grid" class="grid cols-3"></div>
+  </section>
+
+  <!-- SETTINGS -->
+  <section id="page-settings" class="page">
+    <div class="card note">
+      <strong>Where do I find these?</strong> Azure Portal → open your resource → <em>Keys and Endpoint</em>.
+      For Custom Vision, use your main Custom Vision resource (not the one ending in <em>-Prediction</em>). Your project
+      and latest trained iteration are detected automatically. Keys are stored only on this server in
+      <code>data/config.json</code> and are never shown again in full.
+    </div>
+    <div id="settings-list" class="grid cols-2"></div>
+  </section>
+
+  <!-- PRESCRIPTION -->
+  <section id="page-prescription" class="page">
+    <form class="card upload" data-endpoint="/api/prescription" data-render="renderPrescription">
+      <div class="upload-info">
+        <h3>Upload a prescription</h3>
+        <p class="muted">Photo (JPG/PNG) of a handwritten or printed prescription, or a PDF.</p>
+      </div>
+      <label class="dropzone">
+        <input type="file" name="file" accept="image/*,application/pdf" required>
+        <span class="dz-icon">📄</span>
+        <span class="dz-text"><strong>Click to choose a file</strong> or drag it here</span>
+        <span class="dz-file"></span>
+      </label>
+      <button type="submit" class="btn">Analyse prescription</button>
+    </form>
+    <div class="result"></div>
+  </section>
+
+  <!-- REPORT -->
+  <section id="page-report" class="page">
+    <form class="card upload" data-endpoint="/api/report" data-render="renderReport">
+      <div class="upload-info">
+        <h3>Upload a lab report</h3>
+        <p class="muted">PDF or photo of a blood test / lab report with a results table.</p>
+      </div>
+      <label class="dropzone">
+        <input type="file" name="file" accept="image/*,application/pdf" required>
+        <span class="dz-icon">🧪</span>
+        <span class="dz-text"><strong>Click to choose a file</strong> or drag it here</span>
+        <span class="dz-file"></span>
+      </label>
+      <button type="submit" class="btn">Analyse report</button>
+    </form>
+    <div class="result"></div>
+  </section>
+
+  <!-- SCAN -->
+  <section id="page-scan" class="page">
+    <form class="card upload" data-endpoint="/api/medicine-scan" data-render="renderScan">
+      <div class="upload-info">
+        <h3>Identify a medicine</h3>
+        <p class="muted">Take a clear photo of a medicine strip or box.</p>
+      </div>
+      <label class="dropzone">
+        <input type="file" name="file" accept="image/*" capture="environment" required>
+        <span class="dz-icon">💊</span>
+        <span class="dz-text"><strong>Click to take / choose a photo</strong> or drag it here</span>
+        <span class="dz-file"></span>
+      </label>
+      <button type="submit" class="btn">Identify medicine</button>
+    </form>
+    <div class="result"></div>
+  </section>
+
+  <!-- ASK -->
+  <section id="page-ask" class="page">
+    <div class="card">
+      <h3>Ask about your medicines or report</h3>
+      <p class="muted">Example: “When should I take paracetamol?” or “Is my haemoglobin normal?”, in any supported language.</p>
+      <div class="ask-row">
+        <input id="ask-input" type="text" placeholder="Type your question…">
+        <button id="ask-send" class="btn">Ask</button>
+        <button id="ask-mic" class="btn secondary" title="Click to talk">🎤 Speak</button>
+      </div>
+      <div id="ask-status" class="muted small"></div>
+    </div>
+    <div id="chat" class="chat"></div>
+  </section>
+
+  <!-- REMINDERS -->
+  <section id="page-reminders" class="page">
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h3>Today's medicine schedule</h3>
+          <p class="desc">Keep this tab open. MediSaathi shows a notification and speaks each reminder in your language.</p>
+        </div>
+        <button id="enable-notify" class="btn secondary">🔔 Enable notifications</button>
+      </div>
+      <div id="schedule"></div>
+    </div>
+  </section>
+
+  <!-- HISTORY -->
+  <section id="page-history" class="page">
+    <div id="history"></div>
+  </section>
+  </div>
+</main>
+
+<div id="toast"></div>
+<script src="/static/app.js?v=3"></script>
+</body>
+</html>

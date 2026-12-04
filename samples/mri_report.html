@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sample MRI Report – Lumbar Spine</title>
+<style>
+  @page { size: A4; margin: 14mm 14mm 16mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 10.5pt/1.42 "Segoe UI", Arial, sans-serif; color: #1b2430; position: relative; }
+  .watermark { position: fixed; top: 42%; left: 50%; transform: translate(-50%, -50%) rotate(-30deg);
+    font-size: 64pt; font-weight: 800; color: rgba(185, 28, 28, .07); white-space: nowrap; pointer-events: none; }
+  .banner { background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; text-align: center; font-size: 9pt;
+    font-weight: 700; padding: 4px; border-radius: 4px; margin-bottom: 10px; letter-spacing: .04em; }
+  header { display: flex; justify-content: space-between; align-items: center; border-bottom: 3px solid #0f766e; padding-bottom: 10px; }
+  .org { display: flex; align-items: center; gap: 12px; }
+  .logo { width: 46px; height: 46px; border-radius: 10px; background: #0f766e; color: #fff; display: grid; place-items: center; font-size: 26px; font-weight: 700; }
+  .org h1 { margin: 0; font-size: 17pt; color: #0f766e; }
+  .org p { margin: 0; font-size: 9pt; color: #5f6f84; }
+  .dept { text-align: right; font-size: 9pt; color: #5f6f84; }
+  .dept strong { display: block; font-size: 12pt; color: #1b2430; }
+  h2.title { text-align: center; margin: 14px 0 10px; font-size: 14pt; letter-spacing: .06em; }
+  table.info { width: 100%; border-collapse: collapse; font-size: 10pt; margin-bottom: 12px; }
+  table.info td { border: 1px solid #d8e0ea; padding: 5px 8px; }
+  table.info td.k { background: #f3f6fa; font-weight: 600; width: 17%; }
+  h3 { font-size: 10.5pt; color: #0f766e; margin: 10px 0 3px; text-transform: uppercase; letter-spacing: .05em;
+    border-bottom: 1px solid #e3e9f0; padding-bottom: 2px; }
+  p { margin: 4px 0; }
+  ul { margin: 4px 0; padding-left: 20px; }
+  li { margin: 2px 0; }
+  table.levels { width: 100%; border-collapse: collapse; font-size: 10pt; margin-top: 6px; }
+  table.levels th, table.levels td { border: 1px solid #d8e0ea; padding: 5px 8px; text-align: left; vertical-align: top; }
+  table.levels th { background: #f3f6fa; }
+  .impression { background: #f0fdfa; border: 1px solid #99f6e4; border-radius: 6px; padding: 8px 12px; }
+  .impression ol { margin: 4px 0; padding-left: 20px; }
+  .sign { display: flex; justify-content: space-between; margin-top: 18px; font-size: 10pt; }
+  .sign .line { border-top: 1px solid #1b2430; padding-top: 4px; width: 230px; }
+  footer { margin-top: 18px; border-top: 1px solid #e3e9f0; padding-top: 6px; font-size: 8.5pt; color: #5f6f84; text-align: center; }
+</style>
+</head>
+<body>
+<div class="watermark">SAMPLE – NOT REAL</div>
+<div class="banner">SAMPLE REPORT FOR SOFTWARE TESTING ONLY · FICTIONAL PATIENT · NOT FOR CLINICAL USE</div>
+
+<header>
+  <div class="org">
+    <div class="logo">✚</div>
+    <div>
+      <h1>Sample Imaging &amp; Diagnostics Centre</h1>
+      <p>Demo address, Sample City · Tel: 000-000-0000 · Fictional facility for testing</p>
+    </div>
+  </div>
+  <div class="dept"><strong>Department of Radiology</strong>3.0 Tesla MRI Unit</div>
+</header>
+
+<h2 class="title">MRI LUMBOSACRAL SPINE (PLAIN)</h2>
+
+<table class="info">
+  <tr><td class="k">Patient Name</td><td>Test Patient A (fictional)</td><td class="k">Patient ID</td><td>SAMPLE-000123</td></tr>
+  <tr><td class="k">Age / Sex</td><td>45 Years / Male</td><td class="k">Study Date</td><td>02-Dec-2026</td></tr>
+  <tr><td class="k">Referred By</td><td>Dr. Sample Physician (Orthopaedics)</td><td class="k">Report Date</td><td>02-Dec-2026</td></tr>
+  <tr><td class="k">Modality</td><td>MRI 3.0T</td><td class="k">Accession No.</td><td>MR-DEMO-4521</td></tr>
+</table>
+
+<h3>Clinical History</h3>
+<p>Low back pain for 3 months radiating to the left leg. Numbness over the left foot. No history of trauma.</p>
+
+<h3>Technique</h3>
+<p>Multiplanar, multisequence MRI of the lumbosacral spine was performed using sagittal T1W, T2W, STIR and axial T2W sequences. No contrast was administered.</p>
+
+<h3>Findings</h3>
+<ul>
+  <li><strong>Alignment:</strong> Straightening of the normal lumbar lordosis, likely due to muscle spasm. No spondylolisthesis.</li>
+  <li><strong>Vertebral bodies:</strong> Normal height. Early marginal osteophytes at L4 and L5. Type II Modic endplate changes at L4–L5. No marrow oedema, fracture or focal lesion.</li>
+  <li><strong>Intervertebral discs:</strong> Desiccation (reduced T2 signal) of the L4–L5 and L5–S1 discs. Other discs are normal.</li>
+  <li><strong>Spinal canal:</strong> AP diameter at L4–L5 is 9.5 mm (relative canal stenosis). Other levels are normal.</li>
+  <li><strong>Conus medullaris:</strong> Normal signal, ending at the L1 level.</li>
+  <li><strong>Paravertebral soft tissues:</strong> Normal.</li>
+</ul>
+
+<table class="levels">
+  <tr><th style="width:14%">Level</th><th>Disc</th><th>Canal / Neural foramina</th><th style="width:22%">Nerve roots</th></tr>
+  <tr><td>L1–L2, L2–L3</td><td>Normal</td><td>Normal</td><td>Normal</td></tr>
+  <tr><td>L3–L4</td><td>Mild diffuse disc bulge</td><td>No significant narrowing</td><td>Normal</td></tr>
+  <tr><td>L4–L5</td><td>Diffuse disc bulge with left paracentral protrusion, 5 mm</td><td>Moderate narrowing of left lateral recess and left neural foramen</td><td>Compression of the traversing left L5 nerve root</td></tr>
+  <tr><td>L5–S1</td><td>Posterior central disc protrusion, 3 mm, with annular tear</td><td>Mild bilateral foraminal narrowing</td><td>Indentation of the thecal sac; S1 roots just abutted</td></tr>
+</table>
+
+<h3>Impression</h3>
+<div class="impression">
+  <ol>
+    <li>Degenerative disc disease at L4–L5 and L5–S1.</li>
+    <li>L4–L5 left paracentral disc protrusion causing moderate left lateral recess and foraminal narrowing, compressing the left L5 nerve root. This correlates with the left-leg symptoms.</li>
+    <li>L5–S1 central disc protrusion with annular tear, causing mild foraminal narrowing.</li>
+    <li>Type II Modic changes at L4–L5 and straightening of the lumbar lordosis.</li>
+  </ol>
+  <p><strong>Advice:</strong> Clinical correlation and orthopaedic / neurosurgical consultation. Physiotherapy may be considered.</p>
+</div>
+
+<div class="sign">
+  <div>Typed by: Demo Technician</div>
+  <div class="line"><strong>Dr. Sample Radiologist</strong><br>MD (Radio-diagnosis) · Fictional signatory</div>
+</div>
+
+<footer>This is a computer-generated SAMPLE document created to test the MediSaathi application. It does not describe a real person and must not be used for diagnosis.</footer>
+</body>
+</html>
